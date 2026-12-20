@@ -4,6 +4,12 @@ import {
   healthRouter,
 } from "../modules/health/health.routes.js";
 
+import {
+  productRouter,
+} from "../modules/products/product.routes.js";
+
 export const apiRouter = Router();
 
 apiRouter.use("/health", healthRouter);
+
+apiRouter.use("/products", productRouter);

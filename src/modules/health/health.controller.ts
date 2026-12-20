@@ -1,19 +1,22 @@
-import type {
-  Request,
-  Response,
-} from "express";
+import type { Request, Response } from "express";
 
 import { getPool } from "../../config/database.js";
+
+import { ApiResponse } from "../../utils/ApiResponse.js";
+import { ApiError } from "../../utils/ApiError.js";
 
 export function getHealth(
   _req: Request,
   res: Response
 ): void {
-  res.status(200).json({
-    success: true,
-    message: "Retail Shop API is running",
-    timestamp: new Date().toISOString(),
-  });
+  res.status(200).json(
+    new ApiResponse(
+      "Retail Shop API is running",
+      {
+        timestamp: new Date().toISOString(),
+      }
+    )
+  );
 }
 
 export async function getDatabaseHealth(
@@ -34,21 +37,21 @@ export async function getDatabaseHealth(
 
     const data = result.recordset[0];
 
-    res.status(200).json({
-      success: true,
-      message: "Database connection is healthy",
-      data: {
-        databaseName: data.DatabaseName,
-        serverTime: data.ServerTime,
-        isConnected: data.IsConnected === 1,
-      },
-    });
-  } catch (error) {
-    console.error("Database health check failed:", error);
-
-    res.status(503).json({
-      success: false,
-      message: "Database is unavailable",
-    });
+    res.status(200).json(
+      new ApiResponse(
+        "Database connection is healthy",
+        {
+          databaseName: data.DatabaseName,
+          serverTime: data.ServerTime,
+          isConnected: data.IsConnected === 1,
+        }
+      )
+    );
+  } catch {
+    throw new ApiError(
+      503,
+      "Database is unavailable",
+      "DATABASE_UNAVAILABLE"
+    );
   }
 }
