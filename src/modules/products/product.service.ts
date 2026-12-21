@@ -23,6 +23,7 @@ export class ProductService {
       productName: row.ProductName,
       barcode: row.Barcode,
       sku: row.SKU,
+      purchasePrice: row.PurchasePrice,
       sellingPrice: row.SellingPrice,
       isActive: row.IsActive,
     };

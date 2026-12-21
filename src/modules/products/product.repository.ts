@@ -73,7 +73,7 @@ export class ProductRepository {
       .input("Search", sql.NVarChar(150), search)
       .query<{ Total: number }>(`
         SELECT COUNT(*) AS Total
-        FROM dbo.vw_ProductCatalog
+        FROM dbo.Products
         WHERE
           @Search IS NULL
           OR ProductName LIKE '%' + @Search + '%'
@@ -91,9 +91,9 @@ export class ProductRepository {
           ProductName,
           Barcode,
           SKU,
-          SellingPrice,
-          IsActive
-        FROM dbo.vw_ProductCatalog
+          PurchasePrice,
+          SellingPrice
+        FROM dbo.Products
         WHERE
           @Search IS NULL
           OR ProductName LIKE '%' + @Search + '%'
