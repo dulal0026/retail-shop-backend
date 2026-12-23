@@ -53,7 +53,6 @@ export interface CategoryTreeOptions {
     includeInactive: boolean
 }
 
-
 export interface CategoryRowListResult {
   categories: CategoryRow[];
   total: number;

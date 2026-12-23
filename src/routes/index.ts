@@ -8,8 +8,12 @@ import {
   productRouter,
 } from "../modules/products/product.routes.js";
 
+import { categoryRouter } from "../modules/categories/category.routes.js";
+
 export const apiRouter = Router();
 
 apiRouter.use("/health", healthRouter);
 
 apiRouter.use("/products", productRouter);
+
+apiRouter.use("/category", categoryRouter)
