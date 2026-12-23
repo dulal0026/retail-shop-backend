@@ -181,8 +181,6 @@ export async function createCategory(
     );
 }
 
-
-
 export async function updateCategory(
   _req: Request,
   res: Response

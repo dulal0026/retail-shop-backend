@@ -67,6 +67,7 @@ categoryRouter.get(
   validateRequest(categoryChildrenSchema),
   getChildCategories
 );
+
 /*
 // Category breadcrumb
 categoryRouter.get(
